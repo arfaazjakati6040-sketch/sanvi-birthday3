@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<title>For Sanvi 💙</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #a2d2ff, #cdb4db);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* PAGE */
+.page {
+  display:none;
+  width:100%;
+  max-width:400px;
+  height:90vh;
+  background:#ffffffcc;
+  border-radius:25px;
+  backdrop-filter: blur(10px);
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.active { display:flex; }
+
+/* KEYPAD */
+.keypad {
+  display:grid;
+  grid-template-columns:repeat(3,80px);
+  gap:15px;
+}
+
+.keypad button {
+  height:70px;
+  border-radius:50%;
+  font-size:20px;
+  border:none;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:0.2s;
+}
+
+.keypad button:active {
+  transform:scale(0.9);
+  background:#ffc8dd;
+}
+
+#display {
+  font-size:35px;
+  letter-spacing:10px;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+button {
+  padding:12px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ffafcc;
+}
+
+/* GIFTS */
+.gifts span {
+  font-size:80px;
+  margin:10px;
+  cursor:pointer;
+}
+
+/* CAKE */
+.cake img {
+  width:260px;
+}
+
+/* LETTER */
+.envelope {
+  width:220px;
+  height:130px;
+  background:#ffc8dd;
+  border-radius:10px;
+  position:relative;
+  cursor:pointer;
+}
+
+.flap {
+  position:absolute;
+  width:0;
+  height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-bottom:70px solid #ff8fab;
+  top:0;
+  transition:0.5s;
+}
+
+.letter {
+  position:absolute;
+  width:90%;
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  font-family:'Dancing Script', cursive;
+  font-size:15px;
+  line-height:1.5;
+  opacity:0;
+  transform:translateY(0);
+  transition:0.6s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.envelope.open .flap {
+  transform:rotateX(180deg);
+}
+
+.envelope.open .letter {
+  opacity:1;
+  transform:translateY(-160px);
+}
+
+/* KISS PAGE */
+.kiss-bg {
+  background:url('kisses.jpg');
+  background-size:cover;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="page1" class="page active">
+<h2>Enter Passcode 💙</h2>
+<div id="display">____</div>
+
+<div class="keypad">
+<button onclick="addNum('1')">1</button>
+<button onclick="addNum('2')">2</button>
+<button onclick="addNum('3')">3</button>
+<button onclick="addNum('4')">4</button>
+<button onclick="addNum('5')">5</button>
+<button onclick="addNum('6')">6</button>
+<button onclick="addNum('7')">7</button>
+<button onclick="addNum('8')">8</button>
+<button onclick="addNum('9')">9</button>
+<button onclick="clearPass()">C</button>
+<button onclick="addNum('0')">0</button>
+<button onclick="checkPass()">✔</button>
+</div>
+</div>
+
+<!-- BDAY -->
+<div id="page2" class="page">
+<h1 style="font-family:Pacifico;">Happy Birthday 🎂</h1>
+<img src="bears.jpg" width="200">
+<button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- READY -->
+<div id="page3" class="page">
+<h2>Are you ready? 💙</h2>
+<img src="bear.jpg" width="150">
+<button onclick="nextPage(5)">YES</button>
+<button onclick="nextPage(4)">NO</button>
+</div>
+
+<!-- NO -->
+<div id="page4" class="page">
+<h1>HOW DARE YOU 😡</h1>
+<img src="angry.jpg" width="150">
+<button onclick="nextPage(3)">TRY AGAIN</button>
+</div>
+
+<!-- GIFTS -->
+<div id="page5" class="page">
+<h2>Gift for you 🎁</h2>
+
+<div class="gifts">
+<span onclick="nextPage(6)">🎁</span>
+<span onclick="nextPage(7)">🎁</span>
+<span onclick="nextPage(8)">🎁</span>
+</div>
+</div>
+
+<!-- CAKE -->
+<div id="page6" class="page">
+<h2>Make a wish 🎂</h2>
+<div class="cake">
+<img src="cake.jpg">
+</div>
+
+<button onclick="blow()">BLOW</button>
+<h2 id="msg" style="display:none;">💙 Happy Birthday My Love 💙</h2>
+
+<button onclick="nextPage(5)">Back</button>
+</div>
+
+<!-- KISS -->
+<div id="page7" class="page kiss-bg">
+<h2>I miss us 💋</h2>
+<img src="pic1.jpg" width="100">
+<img src="pic2.jpg" width="100">
+<img src="pic3.jpg" width="100">
+<button onclick="nextPage(5)">Back</button>
+</div>
+
+<!-- LETTER -->
+<div id="page8" class="page">
+<h2>Tap the envelope 💌</h2>
+
+<div class="envelope" onclick="openLetter(this)">
+<div class="flap"></div>
+
+<div class="letter">
+
+Happy birthdayyyy babyyyy 😝😝my princesssss ka bdayyyy. My girlfriends day ☹️never in my dream I thought I’d ever date you in reallll I mean that was craazyyy how did we reaachhh hereee 😭😭cutest thinggg has . Idk howww I got you buttttt im greatfulll 😭😭😭where else could I get this smart , athletic , sporty , hot girlfriend haaa yeahhh even I wanna be with. Youuu for 25 yearrrr nooo till the end . I loveee you veryyy muchhhh Sanvi ☹️more thennn. Anything youuu areee my cuteeee babyyyyy adorable oneee I don’t wannaaa lose you at any cost . You areee mine like Kevin mineeee you remember right 6 months contract I’ve got and yk what I’d like to extend it to 6 years then after 6 years again we’ll make new contract ok my princesssss ???I want to give you all the happiness I can from my sideeee . I don’t want my baby to cry anymore and not cause of my stupid mistakes 😭uhh seeing you cry is the last thing I’d want to see okkk 😗you areee my babyyy don’t look at other guysss haaa only meee okieeeee ???? You hearrrrr me babyy ? And hope your hands gets fixed soon and you get to play againnnnn take care of your body you idiot no wait I’ll take care offff youuu I’ll feed youuuu 😗I loveee the backseat stufff not im horny way I mean in that way too but mostly 😝loving wsyyy the wayyy you lie on  myyy chesttt 😭I loveee that uhh I miss kissing you I miss looking at youuu  olkkk you areee very niceee too meeee please be ashettttttt haaa babyy my cuteeeee babyyy 💋💋 and Idts you should worry about me getting some other girl bruhhh mekoooo bussss tuuu chahiyeee aur koi naiii only and only you . you get it ? I only need my princessss with meee you get the whole right to control meee , stay stuff to her , be madddd im all your babyyyyy . Apkaaaa life time subscription milegaaa kyaa ?? ⁉️⁉️☹️☹️see ik you don’t like the thing of sharing Ira cause she’s your Ira but mekooo bhiii apkeee sath Iraaa chahiye don’t get mad about this ha baby please 😭😭listen i want you too knowww that I will never leave youuu i just wanna cry and melt down in your armssss uhh i misss youu soo much and please bday lele bhai see idk if im too dumb but iii used my 200% of my brain but i couldn’t find a gift idea that you would like 😭😭 im soo sorryyy uhh  ☹️seee you tom darlinggg i love youuu my princesssss💋😋
+
+</div>
+</div>
+
+<button onclick="nextPage(5)">Back</button>
+</div>
+
+<script>
+
+let entered="";
+
+function addNum(n){
+if(entered.length<4){
+entered+=n;
+display.innerText=entered;
+}
+}
+
+function clearPass(){
+entered="";
+display.innerText="____";
+}
+
+function checkPass(){
+if(entered==="0223"){
+confetti({particleCount:150,spread:100});
+setTimeout(()=>nextPage(2),800);
+}else{
+alert("Wrong 😤");
+clearPass();
+}
+}
+
+function nextPage(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+n).classList.add("active");
+}
+
+function blow(){
+msg.style.display="block";
+}
+
+function openLetter(el){
+el.classList.add("open");
+}
+
+</script>
+
+</body>
+</html>
